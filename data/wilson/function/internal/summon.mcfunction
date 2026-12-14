@@ -1,3 +1,3 @@
 summon minecraft:bamboo_raft ~ ~ ~ {Invulnerable:1b,Tags:["wilson.raft","wilson.new","wilson.target"],Passengers:[{id:"minecraft:chicken",Invulnerable:1b,NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,CustomNameVisible:1b,CustomName:"§6§lWilson",Tags:["wilson.chicken","wilson.passenger","wilson.target"]},{id:"minecraft:armor_stand",Invulnerable:1b,NoGravity:1b,Silent:1b,Marker:1b,Invisible:1b,NoBasePlate:1b,Tags:["wilson.seat","wilson.passenger"]}]}
-execute as @e[tag=wilson.new,sort=nearest,limit=1] run function wilson:setup_raft
+execute as @e[tag=wilson.new,sort=nearest,limit=1] run function wilson:internal/setup_raft
 playsound minecraft:entity.chicken.ambient player @a[distance=..32] ~ ~ ~ 0.8 0.9

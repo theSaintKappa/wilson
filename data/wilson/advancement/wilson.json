@@ -22,6 +22,6 @@
     },
     "requirements": [["spot_wilson"]],
     "rewards": {
-        "function": "wilson:spotted"
+        "function": "wilson:internal/spotted"
     }
 }

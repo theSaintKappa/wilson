@@ -6,5 +6,5 @@ scoreboard objectives add wilson.dz dummy
 execute unless score $chance wilson.config = $chance wilson.config run scoreboard players set $chance wilson.config 5
 scoreboard players set #2 wilson.temp 2
 scoreboard players set #3 wilson.temp 3
-schedule function wilson:minute 1200t replace
-schedule function wilson:spot_check 10t replace
+schedule function wilson:internal/minute 1200t replace
+schedule function wilson:internal/spot_check 10t replace
