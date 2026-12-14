@@ -1,0 +1,19 @@
+execute if score $chance wilson.config matches 1 store result score $roll wilson.temp run random value 1..512
+execute if score $chance wilson.config matches 1 if score $roll wilson.temp matches 512 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 2 store result score $roll wilson.temp run random value 1..256
+execute if score $chance wilson.config matches 2 if score $roll wilson.temp matches 256 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 3 store result score $roll wilson.temp run random value 1..128
+execute if score $chance wilson.config matches 3 if score $roll wilson.temp matches 128 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 4 store result score $roll wilson.temp run random value 1..64
+execute if score $chance wilson.config matches 4 if score $roll wilson.temp matches 64 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 5 store result score $roll wilson.temp run random value 1..32
+execute if score $chance wilson.config matches 5 if score $roll wilson.temp matches 32 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 6 store result score $roll wilson.temp run random value 1..16
+execute if score $chance wilson.config matches 6 if score $roll wilson.temp matches 16 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 7 store result score $roll wilson.temp run random value 1..8
+execute if score $chance wilson.config matches 7 if score $roll wilson.temp matches 8 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 8 store result score $roll wilson.temp run random value 1..4
+execute if score $chance wilson.config matches 8 if score $roll wilson.temp matches 4 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 9 store result score $roll wilson.temp run random value 1..2
+execute if score $chance wilson.config matches 9 if score $roll wilson.temp matches 2 run function wilson:spawn_checked
+execute if score $chance wilson.config matches 10 run function wilson:spawn_checked

@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Validate JSON
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          paths = [Path("pack.mcmeta"), *Path(".").rglob("*.json")]
+          for path in paths:
+              json.loads(path.read_text(encoding="utf-8"))
+          print(f"Validated {len(paths)} JSON files")
+          PY
+
+      - name: Build datapack ZIP
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          files=(pack.mcmeta data)
+          if [[ -f pack.png ]]; then
+            files+=(pack.png)
+          fi
+          if [[ -f LICENSE ]]; then
+            files+=(LICENSE)
+          fi
+          zip -r "wilson-v${version}.zip" "${files[@]}" -x "*/.DS_Store"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "wilson-v${version}.zip" --generate-notes

@@ -1,0 +1,27 @@
+{
+    "parent": "minecraft:adventure/root",
+    "display": {
+        "icon": {
+            "id": "minecraft:bamboo_raft"
+        },
+        "title": {
+            "text": "¡Wilson! ¡Lo siento, Wilson!"
+        },
+        "description": {
+            "text": "Se fue con la corriente"
+        },
+        "frame": "task",
+        "show_toast": true,
+        "announce_to_chat": true,
+        "hidden": true
+    },
+    "criteria": {
+        "spot_wilson": {
+            "trigger": "minecraft:impossible"
+        }
+    },
+    "requirements": [["spot_wilson"]],
+    "rewards": {
+        "function": "wilson:spotted"
+    }
+}
